@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SGT Fruits and Veggies</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 font-sans">
+
+  <!-- Header -->
+  <div class="flex items-center justify-between bg-white shadow-md p-4 rounded-lg mb-8">
+    <div class="flex items-center space-x-3">
+      <img src="https://upload.wikimedia.org/wikipedia/en/c/ca/Shree_Guru_Gobind_Singh_Tricentenary_University_%28SGT_University%29_logo.jpg?20230308233409" alt="Logo" class="w-10 h-10 rounded-full hover:scale-110 transition-transform duration-300">
+      <div>
+        <h1 class="font-bold text-lg">SGT Fruits and Veggies</h1>
+        <p class="text-sm text-gray-500">SGT University</p>
+      </div>
+    </div>
+    <div class="flex items-center space-x-6">
+      <div class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-medium flex items-center">
+        <span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span>online
+    </div>
+      <button class="hover:text-green-600 transition text-2xl"><i class="fa fa-bell"></i></button>
+      <button class="hover:text-green-600 transition text-2xl"><i class="fa fa-arrow-right"></i></button>
+      <button class="hover:text-green-600 transition text-2xl"><i class="fa fa-bars"></i></button>
+    </div>
+  </div>
+  <div class="max-w-5xl mx-auto mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-----sidebar----->
+<div class="fixed top-1/3 left-0 flex flex-col items-center space-y-6 bg-gray-50 py-6 px-2 rounded-r-lg shadow-md">
+    <div class="flex flex-col items-center text-green-500 space-y-1">
+      <i class="fa fa-line-chart text-2xl hover:text-green-500"></i>
+      <span class="text-xs font-medium">REPORTING</span>
+    </div>
+    <div class="flex flex-col items-center text-gray-500 hover:text-green-500 cursor-pointer space-y-1">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+      </svg>
+      <span class="text-xs font-medium">MENU</span>
+    </div>
+    <div class="flex flex-col items-center text-gray-500 hover:text-green-500 cursor-pointer space-y-1">
+      <i class="fa fa-list-alt text-2xl hover:text-green-500"></i>
+      <span class="text-xs font-medium">ORDERS</span>
+    </div>
+    <div class="flex flex-col items-center text-gray-500 hover:text-green-500 cursor-pointer space-y-1">
+      <i class="fa fa-history text-2xl text-green-500"></i>
+      <span class="text-xs font-medium">HISTORY</span>
+    </div>
+    <div class="flex flex-col items-center text-gray-500 hover:text-green-500 cursor-pointer space-y-1">
+      <i class="fa fa-comments text-2xl hover:text-green-500"></i>
+      <span class="text-xs font-medium">FEEDBACK</span>
+    </div>
+  </div>
+
+    <!-- Auto Turn On After Section -->
+    <div class="bg-white p-6 rounded-lg shadow">
+      <h2 class="text-xl font-semibold mb-4">Auto turn on after</h2>
+      <form class="space-y-3">
+        <div>
+          <input type="radio" id="2hours" name="autoTurnOn" class="mr-2">
+          <label for="2hours">2 hours</label>
+        </div>
+        <div>
+          <input type="radio" id="4hours" name="autoTurnOn" class="mr-2">
+          <label for="4hours">4 hours</label>
+        </div>
+        <div>
+          <input type="radio" id="tomorrow" name="autoTurnOn" class="mr-2">
+          <label for="tomorrow">Tomorrow before 1st slot</label>
+        </div>
+        <div>
+          <input type="radio" id="specific" name="autoTurnOn" class="mr-2">
+          <label for="specific">Specific date and time</label>
+        </div>
+        <div>
+          <input type="radio" id="manual" name="autoTurnOn" class="mr-2">
+          <label for="manual">Manually turn on (I will turn it on myself)</label>
+        </div>
+      </form>
+      <p class="text-xs text-gray-500 mt-4">
+        Restaurant will be turned off for customers on the app, till you switch it back on.
+      </p>
+    </div>
+
+    <!-- Schedule an Off-time Section -->
+    <div class="bg-white p-6 rounded-lg shadow">
+      <h2 class="text-xl font-semibold mb-4">Schedule an off-time</h2>
+      <div class="space-y-4">
+        <div class="flex flex-col">
+          <label class="text-sm font-medium mb-1">Start date</label>
+          <input type="date" id="startDate" class="border border-gray-300 rounded p-2">
+          <label class="text-sm font-medium mt-3 mb-1">Start time</label>
+          <input type="time" id="startTime" class="border border-gray-300 rounded p-2">
+        </div>
+
+        <div class="flex flex-col">
+          <label class="text-sm font-medium mb-1">End date</label>
+          <input type="date" id="endDate" class="border border-gray-300 rounded p-2">
+          <label class="text-sm font-medium mt-3 mb-1">End time</label>
+          <input type="time" id="endTime" class="border border-gray-300 rounded p-2">
+        </div>
+      </div>
+
+      <p class="text-xs text-gray-500 mt-4">
+        You will not receive any orders during selected time.
+      </p>
+
+      <button onclick="proceed()" class="mt-6 w-full bg-red-500 text-white py-2 rounded hover:bg-red-600">
+        Proceed
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Reason to Go Offline -->
+  <div class="max-w-3xl mx-auto mt-8 bg-white p-6 rounded-lg shadow">
+    <h2 class="text-xl font-semibold mb-4">Select reason to go offline</h2>
+    <form class="space-y-3">
+      <div>
+        <input type="radio" id="renovation" name="reason" class="mr-2">
+        <label for="renovation">Renovation or relocation of restaurant</label>
+      </div>
+      <div>
+        <input type="radio" id="festival" name="reason" class="mr-2">
+        <label for="festival">Closed due to festival</label>
+      </div>
+      <div>
+        <input type="radio" id="others" name="reason" class="mr-2">
+        <label for="others">Others</label>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function proceed() {
+      const startDate = document.getElementById('startDate').value;
+      const startTime = document.getElementById('startTime').value;
+      const endDate = document.getElementById('endDate').value;
+      const endTime = document.getElementById('endTime').value;
+
+      if (startDate && startTime && endDate && endTime) {
+        alert(`Scheduled off-time from ${startDate} ${startTime} to ${endDate} ${endTime}`);
+      } else {
+        alert('Please fill all date and time fields.');
+      }
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veggie Mart</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="./scripts/app.js" defer></script>
+</head>
+
+<body class="bg-white text-black dark:bg-gray-900 dark:text-white">
+
+  <!-- Sidebar -->
+  <aside class="fixed top-0 left-0 h-[calc(100vh-600px)] w-20 bg-green-700 flex flex-col items-center py-6">
+    <img src="B3.jpeg" alt="Logo" class="w-10 h-10 mb-20" />
+    <div class="flex flex-col space-y-6 mt-10">
+      <button class="text-white">Home</button>
+      <button class="text-white">Profile</button>
+      <button onclick="toggleSettings()" class= "text-white">Settings</button>
+      
+      
+    </div>
+    </aside>
+    <aside class="fixed bottom-0 left-5 h-[calc(100vh-600px)]">
+    <div class="flex flex-col space-y-4 mt-2">
+      <button class="text-white">Help</button>
+      <button class="text-white">Contact</button>
+    </div>
+  </aside>
+
+<!--------------settings-menu------------->
+<div id="settingsTab" class="hidden w-xs bg-white z-10 h-[650px] fixed flex-1 ml-20 p-4">
+  <!-- Header -->
+  <div class="p-2 border-b">
+      <h1 class="text-2xl font-bold text-gray-800">Settings</h1>
+  </div>
+  
+  <!-- User Profile Section -->
+  <div class="p-2 border-b">
+      <div class="flex items-center space-x-4">
+          <div class="w-16 h-16 rounded-full bg-purple-100 flex items-center justify-center">
+              <span class="text-2xl text-purple-600">YD</span>
+          </div>
+          <div>
+            <h2 class="text-2xl font-bold text-gray-700">Yennefer Doe</h2>
+              <p class="text-gray-500">Premium Member</p>
+          </div>
+      </div>
+  </div>
+  <hr class="border-t border-gray-500"/>
+  <!-- Account Settings Section -->
+  <div class="p-2 border-b">
+      <h3 class="text-lg font-medium text-gray-700 mb-3">Account Settings</h3>
+      
+      <!-- Edit Profile -->
+      <div class="flex justify-between items-center py-2 border-b cursor-pointer hover:bg-gray-100">
+          <div>
+            <h4 class="text-lg font-medium text-gray-700 mb-3">Edit Profile</h4>
+              
+          </div>
+          <button class="text-gray-400 hover:text-gray-600">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+              </svg>
+          </button>
+      </div>
+      
+      <!-- Change Password -->
+      <div class="flex justify-between items-center py-2 border-b cursor-pointer hover:bg-gray-100">
+          <div>
+            <h4 class="text-lg font-medium text-gray-700 mb-3">Change password</h4>
+          </div>
+          <button class="text-gray-400 hover:text-gray-600">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+              </svg>
+          </button>
+      </div>
+      
+      <!-- Add Payment Method -->
+      <div class="flex justify-between items-center py-2 border-b cursor-pointer hover:bg-gray-100">
+          <div>
+            <h4 class="text-lg font-medium text-gray-700 mb-3">Add a payment method</h4>
+          </div>
+          <button class="text-blue-500 hover:text-blue-700">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd" />
+              </svg>
+          </button>
+      </div>
+      
+      <!-- Push Notifications -->
+      <div class="flex justify-between items-center py-2 cursor-pointer hover:bg-gray-100">
+          <div>
+            <h4 class="text-lg font-medium text-gray-700 mb-3">Push notifications</h4>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" value="" class="sr-only peer" id="notificationsToggle">
+              <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+          </label>
+      </div>
+  </div>
+  
+  <!-- More Section -->
+  <div class="p-2">
+      <h1 class="text-lg font-medium text-gray-900 mb-3">More</h1>
+      <hr class="border-t border-gray-500"/>
+      
+      <!-- About Us -->
+      <div class="flex justify-between items-center py-2 border-b cursor-pointer hover:bg-gray-100">
+          <div>
+            <h4 class="text-lg font-medium text-gray-700 mb-3">About us</h4>
+          </div>
+          <button class="text-gray-400 hover:text-gray-600">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+              </svg>
+          </button>
+      </div>
+      
+      <!-- Privacy Policy -->
+      <div class="flex justify-between items-center py-2 border-b cursor-pointer hover:bg-gray-100">
+          <div>
+            <h4 class="text-lg font-medium text-gray-700 mb-3">Privacy policy</h4>
+          </div>
+          <button class="text-gray-400 hover:text-gray-600">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+              </svg>
+          </button>
+      </div>
+      
+      <!-- Terms and Conditions -->
+      <div class="flex justify-between items-center py-2 cursor-pointer hover:bg-gray-100">
+          <div>
+            <h4 class="text-lg font-medium text-gray-700 mb-3">Terms and conditions</h4>
+          </div>
+          <button class="text-gray-400 hover:text-gray-600">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+              </svg>
+          </button>
+      </div>
+  </div>
+</div>
+
+  <div class="ml-20">
+
+    <!-- Top Navbar -->
+    <nav class="flex justify-between items-center p-4 bg-black-100">
+      <div>Gurgaon</div>
+      <input type="text" placeholder="Search..." class="border rounded px-4 py-1 w-1/2" />
+      <div class="relative">
+        <button>
+          <img src="B3.jpeg" alt="Cart" onclick="togglecart()" class="w-6 h-6" />
+        </button>
+      </div>
+    </nav>
+    <!--------cart1------->
+    <div id="cart" class="hidden max-w-sm my-10 bg-white p-6 rounded-lg shadow-md z-10 absolute top-0 fixed right-0 h-[650px]">
+      <!-- Header -->
+      <div class="flex justify-between items-center border-b pb-2 mb-1">
+          <h1 class="text-2xl font-bold text-gray-800">My cart</h1>
+      </div>
+      
+      <!-- Packing Info -->
+      <div class="bg-blue-50 p-2 rounded-lg mb-1">
+          <div class="flex items-center">
+              <svg class="h-5 w-5 text-blue-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span class="font-medium text-blue-800">Packed in 10 minutes</span>
+          </div>
+          <p class="text-sm text-gray-600 mt-1">Shipment of 3 items</p>
+      </div>
+      
+      <!-- Items List -->
+      <div class="space-y-4 mb-1">
+          <!-- Item 1 -->
+          <div class="flex justify-between items-center p-1 border rounded-lg">
+              <div class="flex items-center">
+                  <div class="bg-gray-200 rounded-lg w-12 h-12 flex items-center justify-center mr-3">
+                      <span class="text-gray-500">🥔</span>
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-medium text-gray-700 mb-1">Potato</h3>
+                      <p class="text-sm text-gray-500">1 piece</p>
+                  </div>
+              </div>
+              <div class="flex items-center">
+                  <span class="text-gray-500 mr-1">to</span>
+                  <span class="font-medium">5</span>
+              </div>
+          </div>
+          
+          <!-- Item 2 -->
+          <div class="flex justify-between items-center p-1 border rounded-lg">
+              <div class="flex items-center">
+                  <div class="bg-gray-200 rounded-lg w-12 h-12 flex items-center justify-center mr-3">
+                      <span class="text-gray-500">🧅</span>
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-medium text-gray-700 mb-1">Onion</h3>
+                      <p class="text-sm text-gray-500">1 piece</p>
+                  </div>
+              </div>
+              <div class="flex items-center">
+                  <span class="text-gray-500 mr-1">to</span>
+                  <span class="font-medium">5</span>
+              </div>
+          </div>
+          
+          <!-- Item 3 -->
+          <div class="flex justify-between items-center p-1 border rounded-lg">
+              <div class="flex items-center">
+                  <div class="bg-gray-200 rounded-lg w-12 h-12 flex items-center justify-center mr-3">
+                      <span class="text-gray-500">🥔</span>
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-medium text-gray-700 mb-1">Potato</h3>
+                      <p class="text-sm text-gray-500">1 piece</p>
+                  </div>
+              </div>
+              <div class="flex items-center">
+                  <span class="text-gray-500 mr-1">to</span>
+                  <span class="font-medium">5</span>
+              </div>
+          </div>
+      </div>
+      
+      <!-- Bill Details -->
+      <div class="border-t pt-2 mb-1">
+        <h3 class="text-lg font-medium text-gray-700 mb-3">Bill Details</h3>
+          <div class="space-y-2 text-sm">
+              <div class="flex justify-between">
+                  <span class="text-gray-600">Item Total</span>
+                  <span class="text-green-500">₹15</span>
+              </div>
+              <div class="flex justify-between">
+                  <span class="text-gray-600">Handling Charge</span>
+                  <span class="text-green-500">₹0</span>
+              </div>
+          </div>
+      </div>
+      
+      <!-- Cancellation Policy -->
+      <div class="bg-yellow-50 p-2 rounded-lg mb-0 mt-3">
+          <h3 class="font-medium text-yellow-800 mb-2">Cancellation policy</h3>
+          <p class="text-xs text-yellow-700">
+              Orders cannot be cancelled once packed for delivery. In case of unexpected delays, a refund will be provided, if applicable.
+          </p>
+      </div>
+      
+      <!-- Total and Proceed Button -->
+      <div class="border-t pt-0">
+          <div class="flex justify-between items-center mb-0">
+              <span class="font-bold">Total</span>
+              <span class="font-bold text-lg">₹15</span>
+          </div>
+          <button onclick="togglepaytype()" class="w-full bg-green-600 hover:bg-green-700 text-white py-1 px-4 rounded-lg font-medium transition duration-200">
+              Proceed
+          </button>
+      </div>
+  </div>
+
+<!----------cart----------> 
+<div id="pay_type" class=" hidden max-w-sm my-10 bg-white p-6 rounded-lg z-10 top-2 fixed shadow-md h-[650px]">
+  <!-- Header -->
+  <div class="flex justify-between items-center border-b pb-2 mb-1">
+      <h1 class="text-2xl font-bold text-gray-800">My cart</h1>
+  </div>
+  
+  <!-- Packing Info -->
+  <div class="bg-blue-50 p-2 rounded-lg mb-1">
+      <div class="flex items-center">
+          <svg class="h-5 w-5 text-blue-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span class="font-medium text-blue-800">Packed in 10 minutes</span>
+      </div>
+      <p class="text-sm text-gray-600 mt-1">Shipment of 3 items</p>
+  </div>
+  
+  <!-- Items List -->
+  <div class="space-y-4 mb-1">
+      <!-- Item 1 -->
+      <div class="flex justify-between items-center p-1 border rounded-lg">
+          <div class="flex items-center">
+              <div class="bg-gray-200 rounded-lg w-12 h-12 flex items-center justify-center mr-3">
+                  <span class="text-gray-500">🥔</span>
+              </div>
+              <div>
+                <h3 class="text-lg font-medium text-gray-700 mb-1">Potato</h3>
+                  <p class="text-sm text-gray-500">1 piece</p>
+              </div>
+          </div>
+          <div class="flex items-center">
+              <span class="text-gray-500 mr-1">to</span>
+          </div>
+      </div>
+      
+      <!-- Item 2 -->
+      <div class="flex justify-between items-center p-1 border rounded-lg">
+          <div class="flex items-center">
+              <div class="bg-gray-200 rounded-lg w-12 h-12 flex items-center justify-center mr-3">
+                  <span class="text-gray-500">🧅</span>
+              </div>
+              <div>
+                <h3 class="text-lg font-medium text-gray-700 mb-1">Onion</h3>
+                  <p class="text-sm text-gray-500">1 piece</p>
+              </div>
+          </div>
+          <div class="flex items-center">
+              <span class="text-gray-500 mr-1">to</span>
+          </div>
+      </div>
+      
+      <!-- Item 3 -->
+      <div class="flex justify-between items-center p-1 border rounded-lg">
+          <div class="flex items-center">
+              <div class="bg-gray-200 rounded-lg w-12 h-12 flex items-center justify-center mr-3">
+                  <span class="text-gray-500">🥔</span>
+              </div>
+              <div>
+                <h3 class="text-lg font-medium text-gray-700 mb-1">Potato</h3>
+                  <p class="text-sm text-gray-500">1 piece</p>
+              </div>
+          </div>
+          <div class="flex items-center">
+              <span class="text-gray-500 mr-1">to</span>
+          </div>
+      </div>
+  </div>
+  
+  <!-- Payment Methods -->
+  <div class="mb-1">
+    <h3 class="text-lg font-medium text-gray-700 mb-1">Select Payment method</h3>
+      <div class="space-y-3">
+          <!-- UPI Payment -->
+          <div class="flex items-center p-1 border rounded-lg cursor-pointer payment-method" data-method="upi">
+              <div class="bg-purple-100 p-1 rounded-full mr-3">
+                  <svg class="h-5 w-5 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                  </svg>
+              </div>
+              <div class="flex-grow">
+                <h4 class="text-lg font-medium text-gray-700 mb-1">Add new UPI Payment</h4>
+              </div>
+              <div class="payment-radio">
+                  <div class="w-5 h-5 rounded-full border-2 border-gray-300"></div>
+              </div>
+          </div>
+          
+          <!-- Cash Payment -->
+          <div class="flex items-center p-1 border rounded-lg cursor-pointer payment-method" data-method="cash">
+              <div class="bg-green-100 p-2 rounded-full mr-3">
+                  <svg class="h-5 w-5 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+                  </svg>
+              </div>
+              <div class="flex-grow">
+                <h4 class="text-lg font-medium text-gray-700 mb-1">Cash</h4>
+              </div>
+              <div class="payment-radio">
+                  <div class="w-5 h-5 rounded-full border-2 border-gray-300"></div>
+              </div>
+          </div>
+      </div>
+  </div>
+  
+  <!-- Cancellation Policy -->
+  <div class="bg-yellow-50 p-2 rounded-lg mb-3">
+      <h3 class="font-medium text-yellow-800 mb-2">Cancellation policy</h3>
+      <p class="text-xs text-yellow-700">
+          Orders cannot be cancelled once packed for delivery. In case of unexpected delays, a refund will be provided, if applicable.
+      </p>
+  </div>
+  
+  <!-- Total and Proceed Button -->
+  <div class="flex justify-between items-center border-t pt-1">
+      <div>
+          <span class="font-bold">Total</span>
+      </div>
+      <button onclick="togglepaycon()" class=" bg-green-600 hover:bg-green-700 text-white py-1 px-6 rounded-lg font-medium transition duration-200">
+          Proceed
+      </button>
+  </div>
+</div>
+<!---------payment----------->
+<div id="pay confirm" class="hidden w-md my-10 z-10 bg-white fixed p-6 right-100 top-10 rounded-lg shadow-md">
+  <div class="flex justify-between items-center border-b pb-4 mb-4">
+      <h1 class="text-2xl font-bold text-gray-800">My cart</h1>
+  </div>
+  
+  <div class="text-center py-8">
+      <div class="mx-auto flex items-center justify-center h-30 w-30 rounded-full bg-green-100 mb-4">
+          <svg class="h-25 w-25 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+      </div>
+      <h2 class="text-2xl font-medium text-gray-900 mb-2">Success</h2>
+      <p class="text-gray-600">Your payment has been made</p>
+      
+      <div class="mt-8">
+          <a href="#" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+              Continue Shopping
+          </a>
+      </div>
+  </div>
+</div>
+    <!-- Banner Carousel -->
+    <section class="flex z-0 space-x-4 p-4">
+      <div class="w-1/2 relative overflow-hidden rounded-lg">
+        <img id="banner1" src="B3.jpeg" class="w-full h-48 object-cover transition-all duration-700" />
+      </div>
+      <div class="w-1/2 relative overflow-hidden rounded-lg">
+        <img id="banner2" src="B3.jpeg" class="w-full h-48 object-cover transition-all duration-700" />
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="p-4">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-bold">Categories</h2>
+        <button class="viewAllBtn text-blue-500">View All</button>
+      </div>
+      <div class="grid grid-cols-5 gap-4">
+        <!-- 5 main categories -->
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Fruits" class="w-full h-24 object-cover rounded-lg" />
+          <p>Fruits</p>
+        </div>
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Leafy Greens" class="w-full h-24 object-cover rounded-lg" />
+          <p>Leafy Greens</p>
+        </div>
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Vegetables" class="w-full h-24 object-cover rounded-lg" />
+          <p>Vegetables</p>
+        </div>
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Peeled Fruits" class="w-full h-24 object-cover rounded-lg" />
+          <p>Peeled Fruits</p>
+        </div>
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Organic" class="w-full h-24 object-cover rounded-lg" />
+          <p>Organic</p>
+        </div>
+      </div>
+
+      <!-- Hidden dropdown items -->
+      <div class="moreCategories grid grid-cols-5 gap-4 mt-4 hidden">
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Mango" class="w-full h-24 object-cover rounded-lg" />
+          <p>Mango</p>
+        </div>
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Apple" class="w-full h-24 object-cover rounded-lg" />
+          <p>Apple</p>
+        </div>
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Banana" class="w-full h-24 object-cover rounded-lg" />
+          <p>Banana</p>
+        </div>
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Berries" class="w-full h-24 object-cover rounded-lg" />
+          <p>Berries</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ordered Previously Section -->
+    <section class="p-4">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-bold">Ordered Previously</h2>
+        <button class="viewAllBtn text-blue-500">View All</button>
+      </div>
+      <div class="grid grid-cols-5 gap-4">
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Fruits" class="w-full h-24 object-cover rounded-lg" />
+          <p>Fruits</p>
+        </div>
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Leafy Greens" class="w-full h-24 object-cover rounded-lg" />
+          <p>Leafy Greens</p>
+        </div>
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Vegetables" class="w-full h-24 object-cover rounded-lg" />
+          <p>Vegetables</p>
+        </div>
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Peeled Fruits" class="w-full h-24 object-cover rounded-lg" />
+          <p>Peeled Fruits</p>
+        </div>
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Organic" class="w-full h-24 object-cover rounded-lg" />
+          <p>Organic</p>
+        </div>
+      </div>
+
+      <div class="moreCategories grid grid-cols-5 gap-4 mt-4 hidden">
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Mango" class="w-full h-24 object-cover rounded-lg" />
+          <p>Mango</p>
+        </div>
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Apple" class="w-full h-24 object-cover rounded-lg" />
+          <p>Apple</p>
+        </div>
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Banana" class="w-full h-24 object-cover rounded-lg" />
+          <p>Banana</p>
+        </div>
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Berries" class="w-full h-24 object-cover rounded-lg" />
+          <p>Berries</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- New Arrival Section -->
+    <section class="p-4">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-bold">New Arrival</h2>
+        <button class="viewAllBtn text-blue-500">View All</button>
+      </div>
+      <div class="grid grid-cols-5 gap-4">
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Fruits" class="w-full h-24 object-cover rounded-lg" />
+          <p>Fruits</p>
+        </div>
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Leafy Greens" class="w-full h-24 object-cover rounded-lg" />
+          <p>Leafy Greens</p>
+        </div>
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Vegetables" class="w-full h-24 object-cover rounded-lg" />
+          <p>Vegetables</p>
+        </div>
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Peeled Fruits" class="w-full h-24 object-cover rounded-lg" />
+          <p>Peeled Fruits</p>
+        </div>
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Organic" class="w-full h-24 object-cover rounded-lg" />
+          <p>Organic</p>
+        </div>
+      </div>
+
+      <div class="moreCategories grid grid-cols-5 gap-4 mt-4 hidden">
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Mango" class="w-full h-24 object-cover rounded-lg" />
+          <p>Mango</p>
+        </div>
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Apple" class="w-full h-24 object-cover rounded-lg" />
+          <p>Apple</p>
+        </div>
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Banana" class="w-full h-24 object-cover rounded-lg" />
+          <p>Banana</p>
+        </div>
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Berries" class="w-full h-24 object-cover rounded-lg" />
+          <p>Berries</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Section -->
+    <section class="p-4">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-bold">Popular</h2>
+        <button class="viewAllBtn text-blue-500">View All</button>
+      </div>
+      <div class="grid grid-cols-5 gap-4">
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Fruits" class="w-full h-24 object-cover rounded-lg" />
+          <p>Fruits</p>
+        </div>
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Leafy Greens" class="w-full h-24 object-cover rounded-lg" />
+          <p>Leafy Greens</p>
+        </div>
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Vegetables" class="w-full h-24 object-cover rounded-lg" />
+          <p>Vegetables</p>
+        </div>
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Peeled Fruits" class="w-full h-24 object-cover rounded-lg" />
+          <p>Peeled Fruits</p>
+        </div>
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Organic" class="w-full h-24 object-cover rounded-lg" />
+          <p>Organic</p>
+        </div>
+      </div>
+
+      <div class="moreCategories grid grid-cols-5 gap-4 mt-4 hidden">
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Mango" class="w-full h-24 object-cover rounded-lg" />
+          <p>Mango</p>
+        </div>
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Apple" class="w-full h-24 object-cover rounded-lg" />
+          <p>Apple</p>
+        </div>
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Banana" class="w-full h-24 object-cover rounded-lg" />
+          <p>Banana</p>
+        </div>
+        <div class="text-center">
+          <img src="B3.jpeg" alt="Berries" class="w-full h-24 object-cover rounded-lg" />
+          <p>Berries</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Buttons Section -->
+    <div class="flex justify-center space-x-4 mt-10">
+      <button class="px-6 py-2 bg-green-600 text-white rounded hover:bg-green-700">Get Started</button>
+      <button class="px-6 py-2 bg-gray-300 text-black rounded hover:bg-gray-400">Contact Us</button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-black-100 mt-10 p-8">
+      <div class="flex justify-between">
+        <div class="space-y-2">
+          <p>Gurgaon</p>
+          <p>0123456789</p>
+          <p>abcd@gmail.com</p>
+        </div>
+      </div>
+      <div class="flex justify-between mt-10">
+        <div class="space-y-2">
+          <h3 class="font-bold">Resources</h3>
+          <p>About Us</p>
+          <p>Contact Us</p>
+          <p>Help</p>
+          <p>Privacy Policy</p>
+          <p>Disclaimer</p>
+        </div>
+        <div class="space-y-2">
+          <h3 class="font-bold">Products</h3>
+          <p>Fruits</p>
+          <p>Vegetables</p>
+          <p>New Arrival</p>
+        </div>
+      </div>
+      <p class="text-center mt-6">&copy; 2025 [Brand Name]</p>
+    </footer>
+
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    const banners = ["banner1.jpg", "banner2.jpg", "banner3.jpg"];
+    let index = 0;
+    
+    setInterval(() => {
+      index = (index + 1) % banners.length;
+      document.getElementById("banner1").src = banners[index];
+      document.getElementById("banner2").src = banners[(index + 1) % banners.length];
+    }, 3000);
+    
+    // View All Categories Toggle + Change Button Text
+    document.querySelectorAll('.viewAllBtn').forEach((btn, index) => {
+      btn.addEventListener('click', () => {
+        const moreCategories = document.querySelectorAll('.moreCategories')[index];
+        moreCategories.classList.toggle('hidden');
+        
+        // Toggle Button Text
+        if (moreCategories.classList.contains('hidden')) {
+          btn.textContent = 'View All';
+        } else {
+          btn.textContent = 'Hide';
+        }
+      });
+    });
+    </script>
+    <!-----------js_settingbar----->
+    
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+          // Toggle notification switch
+          const toggle = document.getElementById('notificationsToggle');
+          toggle.addEventListener('change', function() {
+              if(this.checked) {
+                  console.log('Notifications enabled');
+                  // You would typically save this preference to localStorage or backend
+              } else {
+                  console.log('Notifications disabled');
+              }
+          });
+          
+          // Handle click events for all settings items
+          document.querySelectorAll('[class*="py-3"]').forEach(item => {
+              item.addEventListener('click', function(e) {
+                  // Don't trigger if clicking on the toggle or its label
+                  if(e.target.tagName === 'INPUT' || e.target.tagName === 'LABEL') return;
+                  
+                  const settingName = this.querySelector('h4').textContent;
+                  console.log(`${settingName} clicked`);
+                  
+                  // In a real app, you would navigate to the appropriate page
+                  // or show a modal/form for the selected setting
+                  switch(settingName) {
+                      case 'Edit profile':
+                          alert('Opening profile editor');
+                          break;
+                      case 'Change password':
+                          alert('Opening password changer');
+                          break;
+                      case 'Add a payment method':
+                          alert('Opening payment method adder');
+                          break;
+                      case 'About us':
+                          alert('Showing about page');
+                          break;
+                      case 'Privacy policy':
+                          alert('Showing privacy policy');
+                          break;
+                      case 'Terms and conditions':
+                          alert('Showing terms and conditions');
+                          break;
+                  }
+              });
+          });
+      });
+  </script>
+  <!------------cart2js------>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const proceedBtn = document.getElementById('proceedBtn');
+        let selectedPaymentMethod = null;
+        
+        // Payment method selection
+        document.querySelectorAll('.payment-method').forEach(method => {
+            method.addEventListener('click', function() {
+                // Remove selected class from all methods
+                document.querySelectorAll('.payment-method').forEach(m => {
+                    m.classList.remove('border-blue-500', 'bg-blue-50');
+                    m.querySelector('.payment-radio').innerHTML = `
+                        <div class="w-5 h-5 rounded-full border-2 border-gray-300"></div>
+                    `;
+                });
+                
+                // Add selected class to clicked method
+                this.classList.add('border-blue-500', 'bg-blue-50');
+                this.querySelector('.payment-radio').innerHTML = `
+                    <div class="w-5 h-5 rounded-full border-2 border-blue-500 flex items-center justify-center">
+                        <div class="w-3 h-3 rounded-full bg-blue-500"></div>
+                    </div>
+                `;
+                
+                selectedPaymentMethod = this.getAttribute('data-method');
+            });
+        });
+        
+        // Proceed button click handler
+        proceedBtn.addEventListener('click', function() {
+            if (!selectedPaymentMethod) {
+                alert('Please select a payment method');
+                return;
+            }
+            
+            if (selectedPaymentMethod === 'upi') {
+                alert('Redirecting to UPI payment...');
+                // In a real app, you would show UPI ID input or redirect to payment gateway
+            } else if (selectedPaymentMethod === 'cash') {
+                alert('Order will be paid in cash on delivery');
+                // In a real app, you would proceed with cash on delivery flow
+            }
+        });
+    });
+</script>
+<!-------------cart1js--------->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+      const proceedBtn = document.getElementById('proceedBtn');
+      
+      proceedBtn.addEventListener('click', function() {
+          // Here you would typically handle the payment process
+          alert('Proceeding to payment...');
+          
+          // In a real app, you would redirect to a payment page or show a payment modal
+          // window.location.href = '/payment';
+      });
+      
+      // You could add more functionality here, like:
+      // - Calculating totals dynamically
+      // - Handling item quantity changes
+      // - Adding/removing items from cart
+  });
+</script>
+<script>
+  
+  //ex-setting-tab
+  function toggleSettings(){
+   const tab= document.getElementById("settingsTab");
+     tab.classList.toggle("hidden");
+  }
+</script>
+<script>
+//ex-[aymemt-confirmation-tab
+  function togglepaycon(){
+   const tab= document.getElementById("pay confirm");
+     tab.classList.toggle("hidden");
+  }
+  </script>
+  <script>
+    //ex-payment-type-tab
+  function togglepaytype(){
+   const tab= document.getElementById("pay_type");
+     tab.classList.toggle("hidden");
+  }
+  </script>
+  
+  <script>
+    //ex-cart-tab
+  function togglecart(){
+   const tab= document.getElementById("cart");
+     tab.classList.toggle("hidden");
+  }
+  </script>
+</body>
+</html>

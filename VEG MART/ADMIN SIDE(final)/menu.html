@@ -1,0 +1,230 @@
+<!-- ================= menu.html (screenshot–accurate) ================= -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu • SGT Fruits & Veggies</title>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- Tailwind (dev CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+
+  <!-- subtle background -->
+  <style>
+    body{
+      background-image:url('https://www.toptal.com/designers/subtlepatterns/patterns/symphony.png');
+    }
+    /* utility for text truncation */
+    .line-clamp-3{
+      display:-webkit-box;
+      -webkit-line-clamp:3;
+      -webkit-box-orient:vertical;
+      overflow:hidden;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-[#202124]">
+
+  <!-- ░░ HEADER ░░ -->
+  <div class="flex items-center justify-between bg-white shadow-md p-4 rounded-lg mb-8">
+    <div class="flex items-center space-x-3">
+      <img src="https://upload.wikimedia.org/wikipedia/en/c/ca/Shree_Guru_Gobind_Singh_Tricentenary_University_%28SGT_University%29_logo.jpg?20230308233409" alt="Logo" class="w-10 h-10 rounded-full hover:scale-110 transition-transform duration-300">
+      <div>
+        <h1 class="font-bold text-lg">SGT Fruits and Veggies</h1>
+        <p class="text-sm text-gray-500">SGT University</p>
+      </div>
+    </div>
+    <div class="flex items-center space-x-6">
+      <div class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-medium flex items-center">
+        <span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span>online
+    </div>
+      <button class="hover:text-green-600 transition text-2xl"><i class="fa fa-bell"></i></button>
+      <button class="hover:text-green-600 transition text-2xl"><i class="fa fa-arrow-right"></i></button>
+      <button class="hover:text-green-600 transition text-2xl"><i class="fa fa-bars"></i></button>
+    </div>
+  </div>
+
+
+  <!-- ░░ TAB BAR & ALERT ░░ -->
+  <div class="flex justify-center mt-8">
+    <div class="flex gap-8 w-full max-w-[1000px]">
+      <!-- Tabs -->
+      <div class="flex gap-4">
+        <button class="border-2 border-red-500 text-red-500 font-semibold px-10 py-2 rounded-full"
+                onclick="dbg('tab','hold')">On&nbsp;Hold&nbsp;(2)</button>
+        <button class="border-2 border-gray-400 text-gray-600 font-semibold px-10 py-2 rounded-full"
+                onclick="dbg('tab','reject')">Item&nbsp;Rejected&nbsp;(0)</button>
+        <button class="border-2 border-gray-400 text-gray-600 font-semibold px-10 py-2 rounded-full"
+                onclick="dbg('tab','filter')">Filter</button>
+      </div>
+
+      <div class="flex-1"></div>
+
+      <!-- alert pill -->
+      <button
+        class="flex items-center gap-1 bg-green-600 text-white font-semibold px-10 py-3 rounded-full"
+        onclick="dbg('alert','clicked')">
+        1&nbsp;order&nbsp;alert
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"
+             viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round"
+             d="M5 15l7-7 7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <hr class="max-w-[1000px] mx-auto my-6 border-gray-400"/>
+
+  <!-- ░░ LAYOUT ROW ░░ -->
+  <div class="flex">
+
+    <!-- sidebar -->
+   <!-- Left Sidebar -->
+   <div class="fixed top-1/3 left-0 flex flex-col items-center space-y-6 bg-gray-50 py-6 px-2 rounded-r-lg shadow-md">
+    <div class="flex flex-col items-center text-green-500 space-y-1">
+      <i class="fa fa-line-chart text-2xl hover:text-green-500"></i>
+      <span class="text-xs font-medium">REPORTING</span>
+    </div>
+    <div class="flex flex-col items-center text-gray-500 hover:text-green-500 cursor-pointer space-y-1">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+      </svg>
+      <span class="text-xs font-medium">MENU</span>
+    </div>
+    <div class="flex flex-col items-center text-gray-500 hover:text-green-500 cursor-pointer space-y-1">
+      <i class="fa fa-list-alt text-2xl hover:text-green-500"></i>
+      <span class="text-xs font-medium">ORDERS</span>
+    </div>
+    <div class="flex flex-col items-center text-gray-500 hover:text-green-500 cursor-pointer space-y-1">
+      <i class="fa fa-history text-2xl text-green-500"></i>
+      <span class="text-xs font-medium">HISTORY</span>
+    </div>
+    <div class="flex flex-col items-center text-gray-500 hover:text-green-500 cursor-pointer space-y-1">
+      <i class="fa fa-comments text-2xl hover:text-green-500"></i>
+      <span class="text-xs font-medium">FEEDBACK</span>
+    </div>
+    </div>
+
+    <!-- spacer -->
+    <div class="w-20 shrink-0"></div>
+
+    <!-- main -->
+    <main class="flex-1 flex justify-center px-4 pb-24">
+      <div class="w-full max-w-[1000px]">
+
+        <!-- product grid -->
+        <div id="grid" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+        <!-- add-item button -->
+        <button
+          class="fixed bottom-6 right-6
+                 bg-[#625dc2] hover:bg-[#534fb4]
+                 text-white font-semibold px-8 py-3 rounded-full flex items-center gap-2 shadow-lg"
+          onclick="dbg('add','open form')">
+          Add item to menu
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"
+               viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round"
+               d="M12 5v14m7-7H5"/></svg>
+        </button>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ░░  JS – build cards  ░░ -->
+  <script>
+    const products = [
+      {
+        name:'Lychees (12pcs)',
+        desc:'Lychees are small, round fruits with rough, reddish skin and juicy, translucent white flesh. They\'re sweet, floral, and super refreshing',
+        price:'₹220.00',
+        img:'https://images.unsplash.com/photo-1626159399777-2fc246e59c87?auto=format&fit=crop&w=120&h=90'
+      },
+      {
+        name:'Mangoes (6 pc)',
+        desc:'Mangoes are tropical fruits with smooth golden flesh and a sweet, rich flavor. Juicy, fragrant, and slightly tangy',
+        price:'₹220.00',
+        img:'https://images.unsplash.com/photo-1542838729-a2cf284b3cef?auto=format&fit=crop&w=120&h=90'
+      },
+      {
+        name:'Apricots (6 pc)',
+        desc:'Apricots are small, golden-orange fruits with velvety skin and a sweet-tart flavor. Soft, juicy, and packed with sunshine in every bite!',
+        price:'₹220.00',
+        img:'https://images.unsplash.com/photo-1567225392214-2afd8d4c03f8?auto=format&fit=crop&w=120&h=90'
+      },
+      {
+        name:'watermelon',
+        desc:'Watermelon is a juicy, sweet fruit with a green rind and red, watery flesh. It\'s super refreshing and packed with hydration',
+        price:'₹220.00',
+        img:'https://images.unsplash.com/photo-1584270354949-1fdc87f1f4a4?auto=format&fit=crop&w=120&h=90'
+      },
+      {
+        name:'Bananas (8pc)',
+        desc:'Bananas are soft, sweet fruits with yellow peels and creamy flesh. They’re energy-packed, easy to eat, and perfect for on-the-go snacking! 🍌',
+        price:'₹220.00',
+        img:'https://images.unsplash.com/photo-1574226516831-e1dff420e12e?auto=format&fit=crop&w=120&h=90'
+      },
+      {
+        name:'Bluerberries(8pc)',
+        desc:'They’re tiny, round, and deep blue with a burst of sweet-tart flavor. Packed with antioxidants, they’re great in smoothies, pancakes, or just by the handful! 🫐',
+        price:'₹220.00',
+        img:'https://images.unsplash.com/photo-1519985176271-adb1088fa94c?auto=format&fit=crop&w=120&h=90'
+      },
+    ];
+
+    const card = (p, i) => `
+      <article class="bg-[#d8d8d8]/70 ring-1 ring-gray-300 rounded-xl px-4 py-3 flex flex-col gap-3">
+
+        <!-- title row -->
+        <div class="flex items-start gap-3">
+          <span class="w-3 h-3 bg-green-600 rounded-full mt-[6px] flex-shrink-0"></span>
+          <h3 class="font-semibold text-sm flex-1 leading-snug">${p.name}</h3>
+          <img src="${p.img}" alt="${p.name}"
+               class="w-[88px] h-[66px] object-cover rounded-md flex-shrink-0"
+               onload="dbg('img-'+${i},'loaded')"/>
+        </div>
+
+        <!-- description -->
+        <p class="text-xs line-clamp-3 leading-snug">${p.desc}</p>
+
+        <!-- price -->
+        <div class="flex items-center justify-end font-semibold text-sm">
+          <span>${p.price}</span>
+          <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" stroke-width="2"
+               viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round"
+               d="M9 5l7 7-7 7"/></svg>
+        </div>
+
+        <!-- toolbar -->
+        <div class="flex items-center justify-between pt-2 border-t text-xs">
+          <!-- Recommend -->
+          <label class="flex items-center gap-1 cursor-pointer select-none">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+                 viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round"
+                 d="M14 9l-3 6h6l-3 6M5 15l4 4L19 7"/></svg>
+            Recommend
+            <input type="checkbox" class="sr-only peer" onclick="dbg('rec-'+${i},this.checked)">
+            <span class="w-3 h-3 rounded-full bg-gray-400 peer-checked:bg-green-500"></span>
+          </label>
+
+          <!-- In stock -->
+          <label class="flex items-center gap-1 cursor-pointer select-none">
+            In&nbsp;Stock
+            <input type="checkbox" class="sr-only peer" checked onclick="dbg('stock-'+${i},this.checked)">
+            <span class="w-3 h-3 rounded-full bg-gray-400 peer-checked:bg-green-500"></span>
+          </label>
+
+          <!-- edit -->
+          <button onclick="dbg('edit-'+${i},'clicked')">
+            <svg class="w-4 h-4 text-gray-700" fill="none" stroke="currentColor" stroke-width="2"
+                 viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round"
+                 d="M11 5h2l7 7-2 2-7-7V5zM19 13l-7-7-5 5 7 7 5-5zM5 19h6"/></svg>
+          </button>
+        </div>
+      </article>
+    `;
+
+    document.getElementById('grid').innerHTML = products.map(card).join('');
+  </script>
+</body>
+</html>

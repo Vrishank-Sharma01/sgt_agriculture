@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fresh Vegetables & Fruits</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awsome@4.7.0/css/font-awsome.min.css" rel="stylesheet">
+  <script src="./scripts/app.js" defer></script>
+</head>
+<body class="bg-white text-black dark:bg-gray-900 dark:text-white">
+
+<!-- Main Container -->
+<div class="flex min-h-screen">
+
+  <!-- Left Navbar -->
+  <div class="flex flex-col justify-between bg-white w-20 md:w-24 shadow-lg fixed h-[calc(100vh-600px)] top-0 left-0 mt-0">
+    <div class="flex flex-col items-center mt-4 space-y-10">
+      <!-- Logo -->
+      <div class="w-12 h-12 bg-gray-300 rounded-full"></div>
+
+
+<!--------------settings-menu------------->
+<div id="settingsTab" class="hidden w-[320px] bg-white h-[650px] absolute ml-105 p-4">
+  <!-- Header -->
+  <div class="p-2 border-b">
+      <h1 class="text-2xl font-bold text-gray-800">Settings</h1>
+  </div>
+  
+  <!-- User Profile Section -->
+  <div class="p-2 border-b">
+      <div class="flex items-center space-x-4">
+          <div class="w-16 h-16 rounded-full bg-purple-100 flex items-center justify-center">
+              <span class="text-2xl text-purple-600">YD</span>
+          </div>
+          <div>
+            <h2 class="text-2xl font-bold text-gray-700">Yennefer Doe</h2>
+              <p class="text-gray-500">Premium Member</p>
+          </div>
+      </div>
+  </div>
+  <hr class="border-t border-gray-500"/>
+  <!-- Account Settings Section -->
+  <div class="p-2 border-b">
+      <h3 class="text-lg font-medium text-gray-700 mb-3">Account Settings</h3>
+      
+      <!-- Edit Profile -->
+      <div class="flex justify-between items-center py-2 border-b cursor-pointer hover:bg-gray-100">
+          <div>
+            <h4 class="text-lg font-medium text-gray-700 mb-3">Edit Profile</h4>
+              
+          </div>
+          <button class="text-gray-400 hover:text-gray-600">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+              </svg>
+          </button>
+      </div>
+      
+      <!-- Change Password -->
+      <div class="flex justify-between items-center py-2 border-b cursor-pointer hover:bg-gray-100">
+          <div>
+            <h4 class="text-lg font-medium text-gray-700 mb-3">Change password</h4>
+          </div>
+          <button class="text-gray-400 hover:text-gray-600">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+              </svg>
+          </button>
+      </div>
+      
+      <!-- Add Payment Method -->
+      <div class="flex justify-between items-center py-2 border-b cursor-pointer hover:bg-gray-100">
+          <div>
+            <h4 class="text-lg font-medium text-gray-700 mb-3">Add a payment method</h4>
+          </div>
+          <button class="text-blue-500 hover:text-blue-700">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd" />
+              </svg>
+          </button>
+      </div>
+      
+      <!-- Push Notifications -->
+      <div class="flex justify-between items-center py-2 cursor-pointer hover:bg-gray-100">
+          <div>
+            <h4 class="text-lg font-medium text-gray-700 mb-3">Push notifications</h4>
+          </div>
+          <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" value="" class="sr-only peer" id="notificationsToggle">
+              <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+          </label>
+      </div>
+  </div>
+  
+  <!-- More Section -->
+  <div class="p-2">
+      <h1 class="text-lg font-medium text-gray-900 mb-3">More</h1>
+      <hr class="border-t border-gray-500"/>
+      
+      <!-- About Us -->
+      <div class="flex justify-between items-center py-2 border-b cursor-pointer hover:bg-gray-100">
+          <div>
+            <h4 class="text-lg font-medium text-gray-700 mb-3">About us</h4>
+          </div>
+          <button class="text-gray-400 hover:text-gray-600">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+              </svg>
+          </button>
+      </div>
+      
+      <!-- Privacy Policy -->
+      <div class="flex justify-between items-center py-2 border-b cursor-pointer hover:bg-gray-100">
+          <div>
+            <h4 class="text-lg font-medium text-gray-700 mb-3">Privacy policy</h4>
+          </div>
+          <button class="text-gray-400 hover:text-gray-600">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+              </svg>
+          </button>
+      </div>
+      
+      <!-- Terms and Conditions -->
+      <div class="flex justify-between items-center py-2 cursor-pointer hover:bg-gray-100">
+          <div>
+            <h4 class="text-lg font-medium text-gray-700 mb-3">Terms and conditions</h4>
+          </div>
+          <button class="text-gray-400 hover:text-gray-600">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+              </svg>
+          </button>
+      </div>
+  </div>
+</div>
+<!--------cart1------->
+    <div id="cart" class="hidden max-w-sm my-10 bg-white p-6 rounded-lg shadow-md top-4 fixed right-4 h-[650px] z-[9999]">
+      <!-- Header -->
+      <div class="flex justify-between items-center border-b pb-2 mb-1">
+          <h1 class="text-2xl font-bold text-gray-800">My cart</h1>
+      </div>
+      
+      <!-- Packing Info -->
+      <div class="bg-blue-50 p-2 rounded-lg mb-1">
+          <div class="flex items-center">
+              <svg class="h-5 w-5 text-blue-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span class="font-medium text-blue-800">Packed in 10 minutes</span>
+          </div>
+          <p class="text-sm text-gray-600 mt-1">Shipment of 3 items</p>
+      </div>
+      
+      <!-- Items List -->
+      <div class="space-y-4 mb-1">
+          <!-- Item 1 -->
+          <div class="flex justify-between items-center p-1 border rounded-lg">
+              <div class="flex items-center">
+                  <div class="bg-gray-200 rounded-lg w-12 h-12 flex items-center justify-center mr-3">
+                      <span class="text-gray-500">🥔</span>
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-medium text-gray-700 mb-1">Potato</h3>
+                      <p class="text-sm text-gray-500">1 piece</p>
+                  </div>
+              </div>
+              <div class="flex items-center">
+                  <span class="text-gray-500 mr-1">to</span>
+                  <span class="font-medium">5</span>
+              </div>
+          </div>
+          
+          <!-- Item 2 -->
+          <div class="flex justify-between items-center p-1 border rounded-lg">
+              <div class="flex items-center">
+                  <div class="bg-gray-200 rounded-lg w-12 h-12 flex items-center justify-center mr-3">
+                      <span class="text-gray-500">🧅</span>
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-medium text-gray-700 mb-1">Onion</h3>
+                      <p class="text-sm text-gray-500">1 piece</p>
+                  </div>
+              </div>
+              <div class="flex items-center">
+                  <span class="text-gray-500 mr-1">to</span>
+                  <span class="font-medium">5</span>
+              </div>
+          </div>
+          
+          <!-- Item 3 -->
+          <div class="flex justify-between items-center p-1 border rounded-lg">
+              <div class="flex items-center">
+                  <div class="bg-gray-200 rounded-lg w-12 h-12 flex items-center justify-center mr-3">
+                      <span class="text-gray-500">🥔</span>
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-medium text-gray-700 mb-1">Potato</h3>
+                      <p class="text-sm text-gray-500">1 piece</p>
+                  </div>
+              </div>
+              <div class="flex items-center">
+                  <span class="text-gray-500 mr-1">to</span>
+                  <span class="font-medium">5</span>
+              </div>
+          </div>
+      </div>
+      
+      <!-- Bill Details -->
+      <div class="border-t pt-2 mb-1">
+        <h3 class="text-lg font-medium text-gray-700 mb-3">Bill Details</h3>
+          <div class="space-y-2 text-sm">
+              <div class="flex justify-between">
+                  <span class="text-gray-600">Item Total</span>
+                  <span class="text-green-500">₹15</span>
+              </div>
+              <div class="flex justify-between">
+                  <span class="text-gray-600">Handling Charge</span>
+                  <span class="text-green-500">₹0</span>
+              </div>
+          </div>
+      </div>
+      
+      <!-- Cancellation Policy -->
+      <div class="bg-yellow-50 p-2 rounded-lg mb-0 mt-3">
+          <h3 class="font-medium text-yellow-800 mb-2">Cancellation policy</h3>
+          <p class="text-xs text-yellow-700">
+              Orders cannot be cancelled once packed for delivery. In case of unexpected delays, a refund will be provided, if applicable.
+          </p>
+      </div>
+      
+      <!-- Total and Proceed Button -->
+      <div class="border-t pt-0">
+          <div class="flex justify-between items-center mb-0">
+              <span class="font-bold">Total</span>
+              <span class="font-bold text-lg">₹15</span>
+          </div>
+          <button onclick="togglepaytype()" class="w-full bg-green-600 hover:bg-green-700 text-white py-1 px-4 rounded-lg font-medium transition duration-200">
+              Proceed
+          </button>
+      </div>
+  </div>
+
+  
+<!----------cart---------->
+<div id="pay_type" class="hidden max-w-sm my-10 bg-white p-6 rounded-lg shadow-md h-[650px] fixed top-4 right-100 z-[9999]">
+  <!-- Header -->
+  <div class="flex justify-between items-center border-b pb-2 mb-1">
+      <h1 class="text-2xl font-bold text-gray-800">My cart</h1>
+  </div>
+  
+  <!-- Packing Info -->
+  <div class="bg-blue-50 p-2 rounded-lg mb-1">
+      <div class="flex items-center">
+          <svg class="h-5 w-5 text-blue-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span class="font-medium text-blue-800">Packed in 10 minutes</span>
+      </div>
+      <p class="text-sm text-gray-600 mt-1">Shipment of 3 items</p>
+  </div>
+  
+  <!-- Items List -->
+  <div class="space-y-4 mb-1">
+      <!-- Item 1 -->
+      <div class="flex justify-between items-center p-1 border rounded-lg">
+          <div class="flex items-center">
+              <div class="bg-gray-200 rounded-lg w-12 h-12 flex items-center justify-center mr-3">
+                  <span class="text-gray-500">🥔</span>
+              </div>
+              <div>
+                <h3 class="text-lg font-medium text-gray-700 mb-1">Potato</h3>
+                  <p class="text-sm text-gray-500">1 piece</p>
+              </div>
+          </div>
+          <div class="flex items-center">
+              <span class="text-gray-500 mr-1">to</span>
+          </div>
+      </div>
+      
+      <!-- Item 2 -->
+      <div class="flex justify-between items-center p-1 border rounded-lg">
+          <div class="flex items-center">
+              <div class="bg-gray-200 rounded-lg w-12 h-12 flex items-center justify-center mr-3">
+                  <span class="text-gray-500">🧅</span>
+              </div>
+              <div>
+                <h3 class="text-lg font-medium text-gray-700 mb-1">Onion</h3>
+                  <p class="text-sm text-gray-500">1 piece</p>
+              </div>
+          </div>
+          <div class="flex items-center">
+              <span class="text-gray-500 mr-1">to</span>
+          </div>
+      </div>
+      
+      <!-- Item 3 -->
+      <div class="flex justify-between items-center p-1 border rounded-lg">
+          <div class="flex items-center">
+              <div class="bg-gray-200 rounded-lg w-12 h-12 flex items-center justify-center mr-3">
+                  <span class="text-gray-500">🥔</span>
+              </div>
+              <div>
+                <h3 class="text-lg font-medium text-gray-700 mb-1">Potato</h3>
+                  <p class="text-sm text-gray-500">1 piece</p>
+              </div>
+          </div>
+          <div class="flex items-center">
+              <span class="text-gray-500 mr-1">to</span>
+          </div>
+      </div>
+  </div>
+  
+  <!-- Payment Methods -->
+  <div class="mb-1">
+    <h3 class="text-lg font-medium text-gray-700 mb-1">Select Payment method</h3>
+      <div class="space-y-3">
+          <!-- UPI Payment -->
+          <div class="flex items-center p-1 border rounded-lg cursor-pointer payment-method" data-method="upi">
+              <div class="bg-purple-100 p-1 rounded-full mr-3">
+                  <svg class="h-5 w-5 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                  </svg>
+              </div>
+              <div class="flex-grow">
+                <h4 class="text-lg font-medium text-gray-700 mb-1">Add new UPI Payment</h4>
+              </div>
+              <div class="payment-radio">
+                  <div class="w-5 h-5 rounded-full border-2 border-gray-300"></div>
+              </div>
+          </div>
+          
+          <!-- Cash Payment -->
+          <div class="flex items-center p-1 border rounded-lg cursor-pointer payment-method" data-method="cash">
+              <div class="bg-green-100 p-2 rounded-full mr-3">
+                  <svg class="h-5 w-5 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+                  </svg>
+              </div>
+              <div class="flex-grow">
+                <h4 class="text-lg font-medium text-gray-700 mb-1">Cash</h4>
+              </div>
+              <div class="payment-radio">
+                  <div class="w-5 h-5 rounded-full border-2 border-gray-300"></div>
+              </div>
+          </div>
+      </div>
+  </div>
+  
+  <!-- Cancellation Policy -->
+  <div class="bg-yellow-50 p-2 rounded-lg mb-3">
+      <h3 class="font-medium text-yellow-800 mb-2">Cancellation policy</h3>
+      <p class="text-xs text-yellow-700">
+          Orders cannot be cancelled once packed for delivery. In case of unexpected delays, a refund will be provided, if applicable.
+      </p>
+  </div>
+  
+  <!-- Total and Proceed Button -->
+  <div class="flex justify-between items-center border-t pt-1">
+      <div>
+          <span class="font-bold">Total</span>
+      </div>
+      <button onclick="togglepaycon()" class=" bg-green-600 hover:bg-green-700 text-white py-1 px-6 rounded-lg font-medium transition duration-200">
+          Proceed
+      </button>
+  </div>
+</div>
+
+
+
+<!---------payment----------->
+<div id="pay confirm" class="hidden w-md my-10 bg-white p-6 rounded-lg shadow-md fixed top-0 right-150 z-[9999]">
+ <div class="flex justify-between items-center border-b pb-4 mb-4">
+      <h1 class="text-2xl font-bold text-gray-800">My cart</h1>
+  </div>
+  
+  <div class="text-center py-8">
+      <div class="mx-auto flex items-center justify-center h-30 w-30 rounded-full bg-green-100 mb-4">
+          <svg class="h-25 w-25 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+      </div>
+      <h2 class="text-2xl font-medium text-gray-900 mb-2">Success</h2>
+      <p class="text-gray-600">Your payment has been made</p>
+      
+      <div class="mt-8">
+          <a href="#" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+              Continue Shopping
+          </a>
+      </div>
+  </div></div>
+      <!-- Middle Buttons -->
+      <div class="flex flex-col space-y-6 mt-20">
+        <button class="text-white">Home</button>
+      <button class="text-white">Profile</button>
+      <button onclick="toggleSettings()" class= "text-white">Settings</button>
+      </div>
+    </div>
+
+    <!-- Bottom Buttons -->
+    <div class="flex flex-col items-center space-y-4 mt-75 mb-4">
+      <button class="text-white">Help</button>
+      <button class="text-white">Contact</button>
+    </div>
+  </div>
+
+  <!-- Spacer for Left Navbar -->
+  <div class="w-20 md:w-24"></div>
+
+  <!-- Content Area -->
+  <div class="flex-1 flex flex-col">
+
+    <!-- Top Bar -->
+    <div class="flex justify-between items-center bg-white shadow p-4">
+      <div class="text-gray-700 text-sm">Gurgaon</div>
+      <div class="flex items-center gap-4">
+        <input type="text" placeholder="Search..." class="border rounded px-2 py-1 w-48 md:w-72">
+        <button  onclick="togglecart()" class="relative">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.5 7h13L17 13M7 13H5.4m0 0L3 6h18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex flex-1 overflow-hidden">
+
+      <!-- Second Vertical Navbar (Scrollable) -->
+      <div class="bg-white w-24 md:w-28 overflow-y-scroll overflow-x-hidden shadow-inner h-[calc(100vh-112px)]">
+        <div class="flex flex-col items-center space-y-6 py-4">
+          <!-- Example nav items -->
+          <a href="#" class="flex flex-col items-center">
+            <img src="https://via.placeholder.com/40" class="w-10 h-10 rounded" alt="Item">
+            <span class="text-xs text-gray-600 mt-1">Potato</span>
+          </a>
+          <a href="#" class="flex flex-col items-center">
+            <img src="https://via.placeholder.com/40" class="w-10 h-10 rounded" alt="Item">
+            <span class="text-xs text-gray-600 mt-1">Onion</span>
+          </a>
+          <a href="#" class="flex flex-col items-center">
+            <img src="https://via.placeholder.com/40" class="w-10 h-10 rounded" alt="Item">
+            <span class="text-xs text-gray-600 mt-1">Onion</span>
+          </a>
+          <a href="#" class="flex flex-col items-center">
+            <img src="https://via.placeholder.com/40" class="w-10 h-10 rounded" alt="Item">
+            <span class="text-xs text-gray-600 mt-1">Onion</span>
+          </a>
+          <a href="#" class="flex flex-col items-center">
+            <img src="https://via.placeholder.com/40" class="w-10 h-10 rounded" alt="Item">
+            <span class="text-xs text-gray-600 mt-1">Onion</span>
+          </a>
+          <a href="#" class="flex flex-col items-center">
+            <img src="https://via.placeholder.com/40" class="w-10 h-10 rounded" alt="Item">
+            <span class="text-xs text-gray-600 mt-1">Onion</span>
+          </a>
+          <a href="#" class="flex flex-col items-center">
+            <img src="https://via.placeholder.com/40" class="w-10 h-10 rounded" alt="Item">
+            <span class="text-xs text-gray-600 mt-1">Onion</span>
+          </a>
+          <a href="#" class="flex flex-col items-center">
+            <img src="https://via.placeholder.com/40" class="w-10 h-10 rounded" alt="Item">
+            <span class="text-xs text-gray-600 mt-1">Onion</span>
+          </a>
+          <a href="#" class="flex flex-col items-center">
+            <img src="https://via.placeholder.com/40" class="w-10 h-10 rounded" alt="Item">
+            <span class="text-xs text-gray-600 mt-1">Onion</span>
+          </a>
+          <!-- Add more links similarly -->
+        </div>
+      </div>
+
+      <!-- Spacer for Second Navbar -->
+      <div class="w-24 md:w-28"></div>
+
+      <!-- Product Grid -->
+      <div class="flex-1 p-4 overflow-y-scroll">
+        <div class="grid grid-cols-5 gap-4">
+
+          <!-- Product Card -->
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Potato</div>
+          </div>
+
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Potato</div>
+          </div>
+
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Potato</div>
+          </div>
+
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Potato</div>
+          </div>
+
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Onion</div>
+          </div>
+
+          <!-- More products here -->
+          
+            
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Onion</div>
+          </div>
+
+          
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Onion</div>
+          </div>
+
+          
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Onion</div>
+          </div>
+
+          
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Onion</div>
+          </div>
+
+          
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Onion</div>
+          </div>
+
+          
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Onion</div>
+          </div>
+
+          
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Onion</div>
+          </div>
+
+          
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Onion</div>
+          </div>
+
+          
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Onion</div>
+          </div>
+
+          
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Onion</div>
+          </div>
+
+          
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Onion</div>
+          </div>
+
+          
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Onion</div>
+          </div>
+
+          
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Onion</div>
+          </div>
+
+          
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Onion</div>
+          </div>
+
+          
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Onion</div>
+          </div>
+
+          
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Onion</div>
+          </div>
+
+          
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Onion</div>
+          </div>
+
+          
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Onion</div>
+          </div>
+
+          
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Onion</div>
+          </div>
+
+          
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Onion</div>
+          </div>
+
+          
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Onion</div>
+          </div>
+
+          
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Onion</div>
+          </div>
+
+          
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Onion</div>
+          </div>
+
+          
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Onion</div>
+          </div>
+
+          
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Onion</div>
+          </div>
+
+          
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Onion</div>
+          </div>
+
+          
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Onion</div>
+          </div>
+
+          
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Onion</div>
+          </div>
+
+          
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Onion</div>
+          </div>
+
+          
+          <div class="bg-white rounded shadow p-2 text-center">
+            <img src="https://via.placeholder.com/80" class="mx-auto" alt="Product">
+            <div class="mt-2 text-sm font-semibold">Onion</div>
+          </div>
+
+        </div>
+
+
+      </div>
+    </div>
+
+    <!-- Bottom Buttons -->
+    <div class="flex justify-center space-x-4 p-4">
+      <button class="px-6 py-2 bg-black text-white rounded">Get Started</button>
+      <button class="px-6 py-2 bg-white text-black border border-gray-400 rounded">Contact Us</button>
+    </div>
+
+    <!-- Footer Info -->
+    <div class="bg-white p-4 flex flex-col items-center space-y-2 text-gray-700 text-sm">
+      <div>Gurgaon</div>
+      <div>0123456789</div>
+      <div>abcd@gmail.com</div>
+    </div>
+
+    <!-- Bottom Footer Navbar -->
+    <div class="bg-gradient-to-t from-gray-200 to-gray-300 py-6">
+      <div class="flex justify-around">
+
+        <div class="flex flex-col space-y-1">
+          <h4 class="font-semibold">Resources</h4>
+          <a href="#" class="text-sm">About Us</a>
+          <a href="#" class="text-sm">Contact Us</a>
+          <a href="#" class="text-sm">Help</a>
+          <a href="#" class="text-sm">Privacy Policy</a>
+          <a href="#" class="text-sm">Disclaimer</a>
+        </div>
+
+        <div class="flex flex-col space-y-1">
+          <h4 class="font-semibold">Product</h4>
+          <a href="#" class="text-sm">Fruits</a>
+          <a href="#" class="text-sm">Vegetables</a>
+          <a href="#" class="text-sm">New Arrival</a>
+        </div>
+
+      </div>
+      <div class="text-center text-xs text-gray-600 mt-4">© 2025 [brand name]</div>
+    </div>
+
+  </div>
+</div>
+ <!-----------js_settingbar----->
+    
+ <script>
+  document.addEventListener('DOMContentLoaded', function() {
+      // Toggle notification switch
+      const toggle = document.getElementById('notificationsToggle');
+      toggle.addEventListener('change', function() {
+          if(this.checked) {
+              console.log('Notifications enabled');
+              // You would typically save this preference to localStorage or backend
+          } else {
+              console.log('Notifications disabled');
+          }
+      });
+      
+      // Handle click events for all settings items
+      document.querySelectorAll('[class*="py-3"]').forEach(item => {
+          item.addEventListener('click', function(e) {
+              // Don't trigger if clicking on the toggle or its label
+              if(e.target.tagName === 'INPUT' || e.target.tagName === 'LABEL') return;
+              
+              const settingName = this.querySelector('h4').textContent;
+              console.log(`${settingName} clicked`);
+              
+              // In a real app, you would navigate to the appropriate page
+              // or show a modal/form for the selected setting
+              switch(settingName) {
+                  case 'Edit profile':
+                      alert('Opening profile editor');
+                      break;
+                  case 'Change password':
+                      alert('Opening password changer');
+                      break;
+                  case 'Add a payment method':
+                      alert('Opening payment method adder');
+                      break;
+                  case 'About us':
+                      alert('Showing about page');
+                      break;
+                  case 'Privacy policy':
+                      alert('Showing privacy policy');
+                      break;
+                  case 'Terms and conditions':
+                      alert('Showing terms and conditions');
+                      break;
+              }
+          });
+      });
+  });
+</script>
+<!------------cart2js------>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const proceedBtn = document.getElementById('proceedBtn');
+    let selectedPaymentMethod = null;
+    
+    // Payment method selection
+    document.querySelectorAll('.payment-method').forEach(method => {
+        method.addEventListener('click', function() {
+            // Remove selected class from all methods
+            document.querySelectorAll('.payment-method').forEach(m => {
+                m.classList.remove('border-blue-500', 'bg-blue-50');
+                m.querySelector('.payment-radio').innerHTML = `
+                    <div class="w-5 h-5 rounded-full border-2 border-gray-300"></div>
+                `;
+            });
+            
+            // Add selected class to clicked method
+            this.classList.add('border-blue-500', 'bg-blue-50');
+            this.querySelector('.payment-radio').innerHTML = `
+                <div class="w-5 h-5 rounded-full border-2 border-blue-500 flex items-center justify-center">
+                    <div class="w-3 h-3 rounded-full bg-blue-500"></div>
+                </div>
+            `;
+            
+            selectedPaymentMethod = this.getAttribute('data-method');
+        });
+    });
+    
+    // Proceed button click handler
+    proceedBtn.addEventListener('click', function() {
+        if (!selectedPaymentMethod) {
+            alert('Please select a payment method');
+            return;
+        }
+        
+        if (selectedPaymentMethod === 'upi') {
+            alert('Redirecting to UPI payment...');
+            // In a real app, you would show UPI ID input or redirect to payment gateway
+        } else if (selectedPaymentMethod === 'cash') {
+            alert('Order will be paid in cash on delivery');
+            // In a real app, you would proceed with cash on delivery flow
+        }
+    });
+});
+</script>
+<!-------------cart1js--------->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const proceedBtn = document.getElementById('proceedBtn');
+  
+  proceedBtn.addEventListener('click', function() {
+      // Here you would typically handle the payment process
+      alert('Proceeding to payment...');
+      
+      // In a real app, you would redirect to a payment page or show a payment modal
+      // window.location.href = '/payment';
+  });
+  
+  // You could add more functionality here, like:
+  // - Calculating totals dynamically
+  // - Handling item quantity changes
+  // - Adding/removing items from cart
+});
+</script>
+<script>
+  
+  //ex-setting-tab
+  function toggleSettings(){
+   const tab= document.getElementById("settingsTab");
+     tab.classList.toggle("hidden");
+  }
+</script>
+
+<script>
+//ex-[aymemt-confirmation-tab
+  function togglepaycon(){
+   const tab= document.getElementById("pay confirm");
+     tab.classList.toggle("hidden");
+  }
+  </script>
+  <script>
+    //ex-payment-type-tab
+  function togglepaytype(){
+   const tab= document.getElementById("pay_type");
+     tab.classList.toggle("hidden");
+  }
+  </script>
+  
+  <script>
+    //ex-cart-tab
+  function togglecart(){
+   const tab= document.getElementById("cart");
+     tab.classList.toggle("hidden");
+  }
+  </script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Bank Details</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white rounded-lg shadow-md p-6 w-full max-w-md">
+        <h1 class="text-xl font-bold text-gray-800 mb-1">update bank details</h1>
+        
+        <div class="mb-6">
+            <p class="text-sm text-gray-600">account information</p>
+            <p class="text-xs text-gray-500">last updated on 20 July 2021</p>
+        </div>
+        
+        <form id="bankDetailsForm" class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">benificiary name</label>
+                <div class="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-100">
+                    lai singh chauhan
+                </div>
+            </div>
+            
+            <div>
+                <label for="accountNo" class="block text-sm font-medium text-gray-700 mb-1">account no.</label>
+                <input type="text" id="accountNo" name="accountNo" value="12343434343"
+                       class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            
+            <div>
+                <label for="ifscCode" class="block text-sm font-medium text-gray-700 mb-1">IFSC code:</label>
+                <input type="text" id="ifscCode" name="ifscCode" value="HDFC001W"
+                       class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+            </div>
+            
+            <button type="submit" class="w-full bg-red-500 text-white py-2 px-4 rounded-md hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                submit
+            </button>
+        </form>
+    </div>
+<!-------sidebar---->
+<div class="fixed top-1/3 left-0 flex flex-col items-center space-y-6 bg-gray-50 py-6 px-2 rounded-r-lg shadow-md">
+    <div class="flex flex-col items-center text-green-500 space-y-1">
+      <i class="fa fa-line-chart text-2xl hover:text-green-500"></i>
+      <span class="text-xs font-medium">REPORTING</span>
+    </div>
+    <div class="flex flex-col items-center text-gray-500 hover:text-green-500 cursor-pointer space-y-1">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+      </svg>
+      <span class="text-xs font-medium">MENU</span>
+    </div>
+    <div class="flex flex-col items-center text-gray-500 hover:text-green-500 cursor-pointer space-y-1">
+      <i class="fa fa-list-alt text-2xl hover:text-green-500"></i>
+      <span class="text-xs font-medium">ORDERS</span>
+    </div>
+    <div class="flex flex-col items-center text-gray-500 hover:text-green-500 cursor-pointer space-y-1">
+      <i class="fa fa-history text-2xl text-green-500"></i>
+      <span class="text-xs font-medium">HISTORY</span>
+    </div>
+    <div class="flex flex-col items-center text-gray-500 hover:text-green-500 cursor-pointer space-y-1">
+      <i class="fa fa-comments text-2xl hover:text-green-500"></i>
+      <span class="text-xs font-medium">FEEDBACK</span>
+    </div>
+  </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const bankDetailsForm = document.getElementById('bankDetailsForm');
+            
+            // Handle form submission
+            bankDetailsForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const accountNo = document.getElementById('accountNo').value;
+                const ifscCode = document.getElementById('ifscCode').value;
+                
+                // Basic validation
+                if (!accountNo || !ifscCode) {
+                    alert('Please fill all fields');
+                    return;
+                }
+                
+                // Validate account number (basic check for numbers only)
+                if (!/^\d+$/.test(accountNo)) {
+                    alert('Account number should contain only digits');
+                    return;
+                }
+                
+                // Validate IFSC code format (basic check)
+                if (!/^[A-Za-z]{4}\d[A-Za-z0-9]*$/.test(ifscCode)) {
+                    alert('Please enter a valid IFSC code');
+                    return;
+                }
+                
+                // Here you would typically send the data to a server
+                // For demonstration, we'll just show an alert
+                alert('Bank details updated successfully!');
+                
+                // In a real application, you might redirect or update the UI here
+            });
+        });
+    </script>
+</body>
+</html>

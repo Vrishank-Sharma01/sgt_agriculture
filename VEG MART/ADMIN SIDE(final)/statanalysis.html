@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SGT Fruits and Veggies Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+</head>
+<body class="bg-cover bg-center min-h-screen" style="background-image: url('your-background-image.jpg');">
+
+  <!-- Top Navbar -->
+  <div class="flex items-center justify-between bg-white shadow-md p-4 rounded-lg mb-8">
+    <div class="flex items-center space-x-3">
+      <img src="https://upload.wikimedia.org/wikipedia/en/c/ca/Shree_Guru_Gobind_Singh_Tricentenary_University_%28SGT_University%29_logo.jpg?20230308233409" alt="Logo" class="w-10 h-10 rounded-full hover:scale-110 transition-transform duration-300">
+      <div>
+        <h1 class="font-bold text-lg">SGT Fruits and Veggies</h1>
+        <p class="text-sm text-gray-500">SGT University</p>
+      </div>
+    </div>
+    <div class="flex items-center space-x-6">
+      <div class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-medium flex items-center">
+        <span class="w-2 h-2 bg-green-500 rounded-full mr-2"></span>online
+    </div>
+      <button class="hover:text-green-600 transition text-2xl"><i class="fa fa-bell"></i></button>
+      <button class="hover:text-green-600 transition text-2xl"><i class="fa fa-arrow-right"></i></button>
+      <button class="hover:text-green-600 transition text-2xl"><i class="fa fa-bars"></i></button>
+    </div>
+  </div>
+
+  <div class="flex">
+
+    <!-- Left Sidebar -->
+    <div class="fixed top-1/3 left-0 flex flex-col items-center space-y-6 bg-gray-50 py-6 px-2 rounded-r-lg shadow-md">
+      <div class="flex flex-col items-center text-green-500 space-y-1">
+        <i class="fa fa-line-chart text-2xl hover:text-green-500"></i>
+        <span class="text-xs font-medium">REPORTING</span>
+      </div>
+      <div class="flex flex-col items-center text-gray-500 hover:text-green-500 cursor-pointer space-y-1">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+        </svg>
+        <span class="text-xs font-medium">MENU</span>
+      </div>
+      <div class="flex flex-col items-center text-gray-500 hover:text-green-500 cursor-pointer space-y-1">
+        <i class="fa fa-list-alt text-2xl hover:text-green-500"></i>
+        <span class="text-xs font-medium">ORDERS</span>
+      </div>
+      <div class="flex flex-col items-center text-gray-500 hover:text-green-500 cursor-pointer space-y-1">
+        <i class="fa fa-history text-2xl text-green-500"></i>
+        <span class="text-xs font-medium">HISTORY</span>
+      </div>
+      <div class="flex flex-col items-center text-gray-500 hover:text-green-500 cursor-pointer space-y-1">
+        <i class="fa fa-comments text-2xl hover:text-green-500"></i>
+        <span class="text-xs font-medium">FEEDBACK</span>
+      </div>
+    </div>
+    <!-- Main Content -->
+    <main class="flex-1 p-8">
+
+      <!-- Tabs -->
+      <div class="flex justify-center space-x-6 border-b-2 border-gray-200 mb-6">
+        <button class="tab-btn text-gray-700 py-2 px-4 border-b-4 border-transparent hover:border-green-500" onclick="switchTab('overall', this)">Overall</button>
+        <button class="tab-btn text-gray-700 py-2 px-4 border-b-4 border-transparent hover:border-green-500" onclick="switchTab('thisWeek', this)">This Week</button>
+        <button class="tab-btn text-gray-700 py-2 px-4 border-b-4 border-transparent hover:border-green-500" onclick="switchTab('lastWeek', this)">Last Week</button>
+      </div>
+
+      <!-- Metrics Boxes -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+        <div class="stat-box bg-gray-200 p-6 rounded-lg text-center hover:bg-gray-300 hover:scale-105 transition-all">
+          <div id="menuVisits" class="text-2xl font-bold">1640</div>
+          <div class="text-sm text-gray-600">Menu Visits</div>
+        </div>
+        <div class="stat-box bg-gray-200 p-6 rounded-lg text-center hover:bg-gray-300 hover:scale-105 transition-all">
+          <div id="orders" class="text-2xl font-bold">150</div>
+          <div class="text-sm text-gray-600">Orders</div>
+        </div>
+        <div class="stat-box bg-gray-200 p-6 rounded-lg text-center hover:bg-gray-300 hover:scale-105 transition-all">
+          <div id="reach" class="text-2xl font-bold">40,000</div>
+          <div class="text-sm text-gray-600">Reach</div>
+        </div>
+        <div class="stat-box bg-gray-200 p-6 rounded-lg text-center hover:bg-gray-300 hover:scale-105 transition-all">
+          <div id="sales" class="text-2xl font-bold">₹52,000</div>
+          <div class="text-sm text-gray-600">Sales</div>
+        </div>
+      </div>
+
+      <!-- Bottom Tabs -->
+      <div class="flex justify-center space-x-6 border-b-2 border-gray-200">
+        <button class="bottom-tab-btn text-gray-700 py-2 px-4 border-b-4 border-transparent hover:border-green-500" onclick="switchBottomTab(this)">Menu Visits</button>
+        <button class="bottom-tab-btn text-gray-700 py-2 px-4 border-b-4 border-transparent hover:border-green-500" onclick="switchBottomTab(this)">Reach</button>
+        <button class="bottom-tab-btn text-gray-700 py-2 px-4 border-b-4 border-transparent hover:border-green-500" onclick="switchBottomTab(this)">Orders</button>
+        <button class="bottom-tab-btn text-gray-700 py-2 px-4 border-b-4 border-transparent hover:border-green-500" onclick="switchBottomTab(this)">Sales</button>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    const tabsData = {
+      overall: { menuVisits: 1640, orders: 150, reach: 40000, sales: '₹52,000' },
+      thisWeek: { menuVisits: 300, orders: 50, reach: 5000, sales: '₹12,000' },
+      lastWeek: { menuVisits: 500, orders: 70, reach: 7000, sales: '₹18,000' }
+    };
+
+    function switchTab(tab, element) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('border-green-500'));
+      element.classList.add('border-green-500');
+
+      document.getElementById('menuVisits').textContent = tabsData[tab].menuVisits;
+      document.getElementById('orders').textContent = tabsData[tab].orders;
+      document.getElementById('reach').textContent = tabsData[tab].reach;
+      document.getElementById('sales').textContent = tabsData[tab].sales;
+    }
+
+    function switchBottomTab(element) {
+      document.querySelectorAll('.bottom-tab-btn').forEach(btn => btn.classList.remove('border-green-500'));
+      element.classList.add('border-green-500');
+    }
+  </script>
+
+</body>
+</html>

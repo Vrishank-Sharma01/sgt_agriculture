@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Bank Details</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="container mx-auto p-4 max-w-3xl">
+        <!-- Header -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-4">
+            <h1 class="text-2xl font-bold text-gray-800 mb-2">update bank details</h1>
+            <div class="mb-4">
+                <p class="text-sm text-gray-600">account information</p>
+                <p class="text-xs text-gray-500">last updated on 20 July 2021</p>
+            </div>
+            <!----sidebar------>
+            <div class="fixed top-1/3 left-0 flex flex-col items-center space-y-6 bg-gray-50 py-6 px-2 rounded-r-lg shadow-md">
+                <div class="flex flex-col items-center text-green-500 space-y-1">
+                  <i class="fa fa-line-chart text-2xl hover:text-green-500"></i>
+                  <span class="text-xs font-medium">REPORTING</span>
+                </div>
+                <div class="flex flex-col items-center text-gray-500 hover:text-green-500 cursor-pointer space-y-1">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                  </svg>
+                  <span class="text-xs font-medium">MENU</span>
+                </div>
+                <div class="flex flex-col items-center text-gray-500 hover:text-green-500 cursor-pointer space-y-1">
+                  <i class="fa fa-list-alt text-2xl hover:text-green-500"></i>
+                  <span class="text-xs font-medium">ORDERS</span>
+                </div>
+                <div class="flex flex-col items-center text-gray-500 hover:text-green-500 cursor-pointer space-y-1">
+                  <i class="fa fa-history text-2xl text-green-500"></i>
+                  <span class="text-xs font-medium">HISTORY</span>
+                </div>
+                <div class="flex flex-col items-center text-gray-500 hover:text-green-500 cursor-pointer space-y-1">
+                  <i class="fa fa-comments text-2xl hover:text-green-500"></i>
+                  <span class="text-xs font-medium">FEEDBACK</span>
+                </div>
+              </div>
+            <!-- Bank Details Table -->
+            <div class="border border-gray-200 rounded-lg overflow-hidden mb-6">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <tr>
+                            <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-700 bg-gray-50">benificiary name</td>
+                            <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500">lal singh chauhan</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-700 bg-gray-50">account no.</td>
+                            <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500">12343434343</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-700 bg-gray-50">IFSC code:</td>
+                            <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500">HDFC001W</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-700 bg-gray-50">cancelled cheque:</td>
+                            <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500">
+                                <a href="#" class="text-blue-500 hover:text-blue-700 flex items-center" id="downloadCheque">
+                                    <i class="fas fa-download mr-2"></i> download
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Query Section -->
+            <div class="mb-6">
+                <p class="text-sm text-gray-600 mb-2">have any query related to bank details</p>
+                <button id="raiseQueryBtn" class="text-blue-500 hover:text-blue-700 text-sm font-medium flex items-center">
+                    <i class="fas fa-question-circle mr-2"></i> raise query
+                </button>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="flex flex-col space-y-3">
+                <button id="editBankDetailsBtn" class="w-full bg-red-500 text-white py-2 px-4 rounded-md hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 flex items-center justify-center">
+                    <i class="fas fa-edit mr-2"></i> edit bank details
+                </button>
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Raise Query -->
+    <div id="queryModal" class="fixed inset-0 bg-gray-600 bg-opacity-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-lg p-6 max-w-md w-full">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-semibold">Raise Query</h3>
+                <button id="closeQueryModal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="mb-4">
+                <label for="queryText" class="block text-sm font-medium text-gray-700 mb-1">Your Query</label>
+                <textarea id="queryText" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+            </div>
+            <button id="submitQueryBtn" class="w-full bg-blue-500 text-white py-2 px-4 rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                Submit Query
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Download Cheque handler
+            document.getElementById('downloadCheque').addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Downloading cancelled cheque...');
+                // In a real app, this would trigger a file download
+            });
+            
+            // Raise Query modal handlers
+            const queryModal = document.getElementById('queryModal');
+            const raiseQueryBtn = document.getElementById('raiseQueryBtn');
+            const closeQueryModal = document.getElementById('closeQueryModal');
+            const submitQueryBtn = document.getElementById('submitQueryBtn');
+            
+            raiseQueryBtn.addEventListener('click', function() {
+                queryModal.classList.remove('hidden');
+            });
+            
+            closeQueryModal.addEventListener('click', function() {
+                queryModal.classList.add('hidden');
+            });
+            
+            submitQueryBtn.addEventListener('click', function() {
+                const queryText = document.getElementById('queryText').value;
+                if (!queryText.trim()) {
+                    alert('Please enter your query');
+                    return;
+                }
+                alert('Query submitted successfully!');
+                document.getElementById('queryText').value = '';
+                queryModal.classList.add('hidden');
+            });
+            
+            // Edit Bank Details handler
+            document.getElementById('editBankDetailsBtn').addEventListener('click', function() {
+                // In a real app, this would navigate to an edit page
+                alert('Redirecting to edit bank details page...');
+            });
+            
+           
+        });
+    </script>
+</body>
+</html>

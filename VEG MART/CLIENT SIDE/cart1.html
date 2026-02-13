@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Cart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+    <div class="max-w-md mx-auto my-10 bg-white p-6 rounded-lg shadow-md">
+        <!-- Header -->
+        <div class="flex justify-between items-center border-b pb-4 mb-4">
+            <h1 class="text-2xl font-bold text-gray-800">My cart</h1>
+        </div>
+        
+        <!-- Packing Info -->
+        <div class="bg-blue-50 p-3 rounded-lg mb-4">
+            <div class="flex items-center">
+                <svg class="h-5 w-5 text-blue-500 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="font-medium text-blue-800">Packed in 10 minutes</span>
+            </div>
+            <p class="text-sm text-gray-600 mt-1">Shipment of 3 items</p>
+        </div>
+        
+        <!-- Items List -->
+        <div class="space-y-4 mb-6">
+            <!-- Item 1 -->
+            <div class="flex justify-between items-center p-3 border rounded-lg">
+                <div class="flex items-center">
+                    <div class="bg-gray-200 rounded-lg w-12 h-12 flex items-center justify-center mr-3">
+                        <span class="text-gray-500">🥔</span>
+                    </div>
+                    <div>
+                        <h3 class="font-medium">Potato</h3>
+                        <p class="text-sm text-gray-500">1 piece</p>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <span class="text-gray-500 mr-1">to</span>
+                    <span class="font-medium">5</span>
+                </div>
+            </div>
+            
+            <!-- Item 2 -->
+            <div class="flex justify-between items-center p-3 border rounded-lg">
+                <div class="flex items-center">
+                    <div class="bg-gray-200 rounded-lg w-12 h-12 flex items-center justify-center mr-3">
+                        <span class="text-gray-500">🧅</span>
+                    </div>
+                    <div>
+                        <h3 class="font-medium">Onion</h3>
+                        <p class="text-sm text-gray-500">1 piece</p>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <span class="text-gray-500 mr-1">to</span>
+                    <span class="font-medium">5</span>
+                </div>
+            </div>
+            
+            <!-- Item 3 -->
+            <div class="flex justify-between items-center p-3 border rounded-lg">
+                <div class="flex items-center">
+                    <div class="bg-gray-200 rounded-lg w-12 h-12 flex items-center justify-center mr-3">
+                        <span class="text-gray-500">🥔</span>
+                    </div>
+                    <div>
+                        <h3 class="font-medium">Potato</h3>
+                        <p class="text-sm text-gray-500">1 piece</p>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <span class="text-gray-500 mr-1">to</span>
+                    <span class="font-medium">5</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bill Details -->
+        <div class="border-t pt-4 mb-6">
+            <h3 class="font-medium mb-3">Bill Details</h3>
+            <div class="space-y-2 text-sm">
+                <div class="flex justify-between">
+                    <span class="text-gray-600">Item Total</span>
+                    <span class="font-medium">₹15</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-gray-600">Handling Charge</span>
+                    <span class="font-medium">₹0</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Cancellation Policy -->
+        <div class="bg-yellow-50 p-3 rounded-lg mb-6">
+            <h3 class="font-medium text-yellow-800 mb-2">Cancellation policy</h3>
+            <p class="text-xs text-yellow-700">
+                Orders cannot be cancelled once packed for delivery. In case of unexpected delays, a refund will be provided, if applicable.
+            </p>
+        </div>
+        
+        <!-- Total and Proceed Button -->
+        <div class="border-t pt-4">
+            <div class="flex justify-between items-center mb-4">
+                <span class="font-bold">Total</span>
+                <span class="font-bold text-lg">₹15</span>
+            </div>
+            <button id="proceedBtn" class="w-full bg-green-600 hover:bg-green-700 text-white py-3 px-4 rounded-lg font-medium transition duration-200">
+                Proceed
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const proceedBtn = document.getElementById('proceedBtn');
+            
+            proceedBtn.addEventListener('click', function() {
+                // Here you would typically handle the payment process
+                alert('Proceeding to payment...');
+                
+                // In a real app, you would redirect to a payment page or show a payment modal
+                // window.location.href = '/payment';
+            });
+            
+            // You could add more functionality here, like:
+            // - Calculating totals dynamically
+            // - Handling item quantity changes
+            // - Adding/removing items from cart
+        });
+    </script>
+</body>
+</html>
